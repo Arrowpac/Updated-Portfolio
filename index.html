@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shaurya Malik — Portfolio</title>
+
+  <!-- Poppins font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="media/favicon.png">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner container">
+      <div class="logo" aria-hidden="false">
+        <img src="media/Ai_image.png" alt="Shaurya logo">
+        <div>
+          <h1>Shaurya Malik</h1>
+          <p>Frontend Developer</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-text reveal">
+        <h2>Hi, I'm <span class="highlight">Shaurya</span>.</h2>
+        <p>
+          A passionate Frontend Developer & Computer Science student at Scaler School of Technology.
+          I craft clean, responsive, and accessible web interfaces — focusing on clarity and UX.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#achievements" class="btn primary">View Work</a>
+          <a href="#contact" class="btn outline">Contact</a>
+        </div>
+      </div>
+
+      <div class="hero-img reveal">
+        <img src="media/img_main.jpg" alt="Portrait of Shaurya Malik">
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section about">
+      <h3 class="reveal">About Me</h3>
+
+      <div class="about-card card reveal">
+        <div>
+          <p>
+            I'm a curious learner passionate about technology and building products. I'm currently pursuing my
+            undergraduate studies in Computer Science & AI at Scaler School of Technology. I enjoy front-end development,
+            learning AI fundamentals, and playing table tennis.
+          </p>
+        </div>
+
+        <ul class="facts" aria-label="Quick facts">
+          <li>💻 Frontend Developer</li>
+          <li>🎓 SST Student</li>
+          <li>🤖 AI Enthusiast</li>
+          <li>🏓 Table Tennis Player</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="section achievements">
+      <h3 class="reveal">Achievements</h3>
+
+      <div class="grid">
+        <article class="card reveal">
+          <h4>Vidyarthi Vigyan Manthan</h4>
+          <p>India’s largest science talent exam by DST, focusing on scientific aptitude & curiosity.</p>
+          <img src="media/vvm.png" alt="VVM certificate">
+          <a class="btn outline" href="https://vijnanabharati.org/VVM.html" target="_blank" rel="noopener">View More</a>
+        </article>
+
+        <article class="card reveal">
+          <h4>Vikram Sarabhai Science Foundation</h4>
+          <p>Annual SPOT program nurturing young scientific minds through research exposure.</p>
+          <img src="media/vssf.png" alt="VSSF certificate">
+          <a class="btn outline" href="https://www.vssf.in/" target="_blank" rel="noopener">View More</a>
+        </article>
+
+        <article class="card reveal">
+          <h4>National Children’s Science Congress</h4>
+          <p>Encouraging students to apply science to solve local community problems.</p>
+          <img src="media/ncse.png" alt="NCSC certificate">
+          <a class="btn outline" href="https://www.ncsc.co.in/" target="_blank" rel="noopener">View More</a>
+        </article>
+
+        <article class="card reveal">
+          <h4>KVS National Integration Camp</h4>
+          <p>Debate & cultural exchange fostering unity and public speaking skills.</p>
+          <img src="media/eng_debate.png" alt="Debate certificate">
+          <a class="btn outline" href="https://dsel.education.gov.in/hi/ebsb" target="_blank" rel="noopener">View More</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <h3 class="reveal">Get in Touch</h3>
+      <p class="reveal" style="color:var(--muted); text-align:center;">I'm open to collaboration, mentorship, or friendly conversations about tech.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card card reveal">
+          <p><strong>Email:</strong> <a href="mailto:shauryamalik2025@gmail.com">shauryamalik2025@gmail.com</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/shaurya-malik-55489837b/" target="_blank" rel="noopener">/in/shaurya-malik-55489837b</a></p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/Arrowpac" target="_blank" rel="noopener">/Arrowpac</a></p>
+          <p><strong>Phone:</strong> +91 95*******1</p>
+        </div>
+
+        <form class="contact-form card reveal" onsubmit="return false;" aria-label="Contact form">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="you@example.com" required>
+          <textarea name="message" rows="5" placeholder="Message..." required></textarea>
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 Shaurya Malik · All rights reserved.</p>
+  </footer>
+
+  <!-- Inline JS: theme toggle + scroll-trigger reveal -->
+  <script>
+    (function () {
+      // Theme toggle (persisted via localStorage)
+      const body = document.body;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      // Initialize theme from localStorage
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark') {
+        body.classList.add('dark');
+        themeIcon.textContent = '☀️';
+      } else {
+        themeIcon.textContent = '🌙';
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = body.classList.toggle('dark');
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+
+      // Scroll-trigger reveal (IntersectionObserver)
+      const revealElements = document.querySelectorAll('.reveal');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              // Optionally unobserve for better performance
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => observer.observe(el));
+      } else {
+        // Fallback: make all visible
+        revealElements.forEach(el => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
